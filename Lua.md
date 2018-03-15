@@ -1,7 +1,12 @@
 
+### TODO
+* [pair vs ipair](http://www.lua.org/pil/19.3.html)
+* [iterator](http://www.lua.org/pil/19.3.html)
+* function multiple returns
+
 ### Lua参考资料
 
 * [Lua5.2 Reference](http://www.lua.org/manual/5.2/)
 * [Lua Wiki](http://lua-users.org/wiki/)
 * [Programming in Lua](http://www.lua.org/pil/contents.html)
-* [Lua快速上手](http://www.runoob.com/lua/lua-tutorial.html)
+* [Lua快速上手](http://www.runoob.com/lua/lua-tutorial.html)]
