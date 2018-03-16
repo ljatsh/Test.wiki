@@ -2,6 +2,8 @@
 ### TODO
 * [pair vs ipair](http://www.lua.org/pil/19.3.html)
 * [iterator](http://www.lua.org/pil/19.3.html)
+
+### DONE
 * function multiple returns
 
 ### Lua参考资料
