@@ -3,6 +3,7 @@
 * [pair vs ipair](http://www.lua.org/pil/19.3.html)
 * [iterator](http://www.lua.org/pil/19.3.html)
 * [tail call](http://www.lua.org/pil/6.3.html)
+* escape byte in literal string 
 
 ### DONE
 * function multiple returns
