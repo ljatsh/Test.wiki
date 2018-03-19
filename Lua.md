@@ -4,6 +4,7 @@
 * [iterator](http://www.lua.org/pil/19.3.html)
 * [tail call](http://www.lua.org/pil/6.3.html)
 * escape byte in literal string 
+* [patterns tutorial](http://lua-users.org/wiki/PatternsTutorial)
 
 ### DONE
 * function multiple returns
