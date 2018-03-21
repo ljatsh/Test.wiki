@@ -8,6 +8,7 @@
 * [table with default values](http://www.lua.org/pil/13.4.3.html)
 * [tracking table access](http://www.lua.org/pil/13.4.4.html)
 * [read-only tables](http://www.lua.org/pil/13.4.5.html)
+* [coroutine difference bewteen Lua and Python](http://www.lua.org/pil/9.1.html)
 
 ### DONE
 * function multiple returns
