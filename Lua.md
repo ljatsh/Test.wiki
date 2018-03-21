@@ -5,6 +5,9 @@
 * [tail call](http://www.lua.org/pil/6.3.html)
 * escape byte in literal string 
 * [pattern apply](http://www.lua.org/pil/20.4.html)
+* [table with default values](http://www.lua.org/pil/13.4.3.html)
+* [tracking table access](http://www.lua.org/pil/13.4.4.html)
+* [read-only tables](http://www.lua.org/pil/13.4.5.html)
 
 ### DONE
 * function multiple returns
