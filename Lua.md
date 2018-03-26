@@ -10,6 +10,8 @@
 * [read-only tables](http://www.lua.org/pil/13.4.5.html)
 * [coroutine difference bewteen Lua and Python](http://www.lua.org/pil/9.1.html)
 * package and C API
+* best practice
+* common library
 
 ### DONE
 * function multiple returns
