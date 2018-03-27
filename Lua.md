@@ -12,6 +12,7 @@
 * package and C API
 * best practice
 * common library
+* [Object Orientation Closure Approach](http://lua-users.org/wiki/ObjectOrientationClosureApproach)
 
 ### DONE
 * function multiple returns
