@@ -6,6 +6,8 @@
 * Mocha, Strict Mode
 * Prefer ... operator than arguments variable in ES6.
 * How to delete element during traversing containers?
+* [in-place algorithm](https://en.wikipedia.org/wiki/In-place_algorithm)
+  Array.prototype.sort
 
 ### Reference
 
