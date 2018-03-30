@@ -5,6 +5,7 @@
 * [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
 * Mocha, Strict Mode
 * Prefer ... operator than arguments variable in ES6.
+* How to delete element during traversing containers?
 
 ### Reference
 
