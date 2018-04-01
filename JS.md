@@ -9,6 +9,8 @@
 * [in-place algorithm](https://en.wikipedia.org/wiki/In-place_algorithm)
   Array.prototype.sort
 * Array.reduce and Array.join
+* constructor
+* value implicit conversion(in, hasOwnProperty)
 
 ### Reference
 
