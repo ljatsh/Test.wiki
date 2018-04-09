@@ -12,6 +12,7 @@
 * constructor
 * value implicit conversion(in, hasOwnProperty)
 * run both strict and non-strict test cases together
+* isPrototypeOf vs instanceof
 
 ### Reference
 
