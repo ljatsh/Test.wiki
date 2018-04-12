@@ -11,6 +11,8 @@
 * Array.reduce and Array.join
 * value implicit conversion(in, hasOwnProperty, toString, valueOf, toJson)
 * run both strict and non-strict test cases together
+* lint optional
+* [coding style](http://jscs.info/overview)
 
 ### DONE
 * constructor
