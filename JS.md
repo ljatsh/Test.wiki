@@ -9,9 +9,11 @@
 * [in-place algorithm](https://en.wikipedia.org/wiki/In-place_algorithm)
   Array.prototype.sort
 * Array.reduce and Array.join
-* constructor
-* value implicit conversion(in, hasOwnProperty)
+* value implicit conversion(in, hasOwnProperty, toString, valueOf, toJson)
 * run both strict and non-strict test cases together
+
+### DONE
+* constructor
 * isPrototypeOf vs instanceof
 
 ### Reference
