@@ -13,6 +13,7 @@
 * run both strict and non-strict test cases together
 * lint optional
 * [coding style](http://jscs.info/overview)
+* Promise Composition Skill
 
 ### DONE
 * constructor
