@@ -14,6 +14,11 @@
 * lint optional
 * [coding style](http://jscs.info/overview)
 * Promise Composition Skill
+* Exception Handling:
+  * uncaught exception handling
+  * customized exception
+  * handle a specific exception
+  * standard exception types and error information
 
 ### DONE
 * constructor
