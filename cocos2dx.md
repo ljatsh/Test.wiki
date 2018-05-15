@@ -8,6 +8,7 @@
 
 *** TODO
 * [CameraComponent](http://www.cocos2d-x.org/docs/creator/manual/en/render/camera.html)
+* [HTML5 Canvas](http://www.w3school.com.cn/tags/html_ref_canvas.asp)
 
 *** Game Resources
 * [GameDev](https://www.gamedev.net/)
