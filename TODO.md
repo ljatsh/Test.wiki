@@ -13,3 +13,4 @@
 
 ### Game ###
 * [Game Programmming Patterns](http://gameprogrammingpatterns.com/contents.html)
+* [Chess AI](https://www.zhihu.com/question/28068014)
