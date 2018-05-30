@@ -10,6 +10,7 @@
 ### HTML5 ###
 * [block-level element](https://developer.mozilla.org/en-US/docs/Web/CSS/Visual_formatting_model#Block-level_elements_and_block_boxes)
 * [jsbin](https://jsbin.com/)
+* [URI style](https://www.w3.org/Provider/Style/URI)
 
 ### Game ###
 * [Game Programmming Patterns](http://gameprogrammingpatterns.com/contents.html)
