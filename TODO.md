@@ -20,3 +20,8 @@
 * [Game Programmming Patterns](http://gameprogrammingpatterns.com/contents.html)
 * [Chess AI](https://www.zhihu.com/question/28068014)
 * [PyGame](https://www.pygame.org/wiki/GettingStarted)
+
+### FileSystem ###
+* [fdisk](http://www.man7.org/linux/man-pages/man8/fdisk.8.html)
+* [mount](http://www.man7.org/linux/man-pages/man8/mount.8.html)
+* [filesytem](https://en.wikipedia.org/wiki/File_system)
