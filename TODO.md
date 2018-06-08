@@ -6,6 +6,14 @@
 * [linux man](http://www.man7.org/linux/man-pages/)
 * [Mac](http://blog.jjgod.org/page/6/)
 
+* FTP
+* 用node来解析uri，容许中文吗？
+* https://codepilot.ai/
+* https://www.npmjs.com/package/mochawesome
+* https://github.com/jaywcjlove/oscnews
+* https://www.cnblogs.com/lidongyue/p/5269704.html
+* https://travis-ci.org/
+
 
 ### HTML5 ###
 * [block-level element](https://developer.mozilla.org/en-US/docs/Web/CSS/Visual_formatting_model#Block-level_elements_and_block_boxes)
@@ -15,6 +23,8 @@
   - [1](https://www.zhihu.com/question/23770739)
   - [2](http://caibaojian.com/css3/values/resolution/dpi.htm)
   - [3](https://www.zhihu.com/question/21149600)
+* [Intrinsic dimensions and proportions](https://developer.mozilla.org/en-US/docs/Web/CSS/background-size)
+* [linear-gradient](https://developer.mozilla.org/en-US/docs/Web/CSS/background-image)
 
 ### Game ###
 * [Game Programmming Patterns](http://gameprogrammingpatterns.com/contents.html)
