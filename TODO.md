@@ -5,6 +5,22 @@
 * [mount](https://blog.csdn.net/zbdba/article/details/19475635)
 * [linux man](http://www.man7.org/linux/man-pages/)
 * [Mac](http://blog.jjgod.org/page/6/)
+* ```json
+  "files.associations": {
+        "*.jade": "jade"
+    },
+
+    "[javascript]": {
+        "editor.tabSize":2
+    },
+
+    "[jade]" : {
+        "editor.tabSize": 2,
+        "editor.wordWrap": "on"
+    }
+
+  vscode lua
+  ```
 
 * FTP
 * 用node来解析uri，容许中文吗？
