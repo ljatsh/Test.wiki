@@ -1,6 +1,7 @@
 
 ### 修改历史 ####
 1. 2018-06-05 初始安装
+2. 2018-06-14 安装docker
 
 2012年入手的MacMini(Intel Core i7 2.3GHZ, 内存2 * 8G, 120G SSD, 1T SATA)中间一度没有使用，最近准备重新征用，发现SSD上的空间不够使用，软件五花八门， SATA上的双系统囿于磁盘读写速度会抽风，因此决定重做系统。目标是SSD做系统盘，SATA映射到常用文件目录(譬如/Users/**/Downloads)做不常用的大文件存储。
 
@@ -30,6 +31,10 @@
      #For compilers to find this software you may need to set:
      #LDFLAGS:  -L/usr/local/opt/node@8/lib
      #CPPFLAGS: -I/usr/local/opt/node@8/include
+     ```
+   - 注册docker id受阻，所以不能够从官网下载DMG。改从brew安装
+     ```bash
+     brew cask install docker
      ```
 3. 想[[参考|http://blog.jjgod.org/page/6/]]映射SATA到Downloads目录，但是几经周折，实在是找不到MacOS上如何配置/etc/fstab[TODO],因此放弃，暂时做个软连接到SATA
 4. 一块内存条松动，没有起到作用，拆开重新插入，顺带体验了下MacMini的内存插槽的使用

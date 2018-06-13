@@ -1,0 +1,22 @@
+
+### 修改历史 ###
+1. 2018-06-14 初始记录
+
+### 关于安装
+
+06/14想在我的mac_mini上安装docker。自然首先上官网下载DMG，可是现在需要docker id才能下载，奈何注册过程中发现sign up按钮一直处于disable状态。通过web console强行更改它的提交，提交过程还是受阻。自从国内开始大力限制VPN后，我也赖得再去翻墙了。brew搜索docker，还真好，可以从brew直接安装。
+
+```shell
+brew cask install docker
+```
+
+### 关于加速
+
+以前直接从[[docker hub|https://hub.docker.com/]] pull镜像，网速之慢对你的耐心是个极大的考验。用自己的账号登录[[阿里云|http://dev.aliyun.com]]，进入创建镜像页面，可以看到自己的专有加速器地址。在这里，也能搜集开发者自定义镜像和官方的镜像。
+
+- [[img/docker_aliyun_01.png]]
+
+### 关于常用镜像
+
+### 开发
+
