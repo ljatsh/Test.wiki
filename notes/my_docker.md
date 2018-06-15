@@ -1,6 +1,7 @@
 
 ### 修改历史 ###
 1. 2018-06-14 初始记录
+2. 2018-06-15 pull mongo，调整配置
 
 ### 关于安装
 
@@ -16,7 +17,25 @@ brew cask install docker
 
 - [[img/docker_aliyun_01.png]]
 
+### 关于一些配置
+
+* 可以调整分配给docker的CPU和Memory，更换image和container的存储路径。参考[[docker doc|https://docs.docker.com/docker-for-mac/#disk]]
+
 ### 关于常用镜像
+
+* mongo
+  - 创建一个服务器
+    ```bash
+    docker run --name mongo_server --publish 27017:27017 -d mongo
+    ```
+  - 查看日志
+    ```bash
+    docker logs mongo_server
+    ```
+  -- 快速通过CLI链接服务器
+    ```bash
+    docker run -it --link mongo_server:mongo --rm mongo mongo --host mongo test
+    ```
 
 ### 开发
 
