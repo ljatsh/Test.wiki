@@ -21,6 +21,7 @@
 
   vscode lua
   ```
+* luaide
 
 * FTP
 * 用node来解析uri，容许中文吗？
