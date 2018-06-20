@@ -13,7 +13,7 @@ brew cask install docker
 
 ### 关于加速
 
-以前直接从[[docker hub|https://hub.docker.com/]] pull镜像，网速之慢对你的耐心是个极大的考验。用自己的账号登录[[阿里云|http://dev.aliyun.com]]，进入创建镜像页面，可以看到自己的专有加速器地址。在这里，也能搜集开发者自定义镜像和官方的镜像。
+以前直接从[[docker hub|https://hub.docker.com/]] pull镜像，网速之慢对你的耐心是个极大的考验。用自己的账号登录[[阿里云|http://dev.aliyun.com]]，进入创建镜像页面，可以看到自己的专有加速器地址。在这里，也能搜索开发者自定义镜像和官方的镜像。
 
 - [[img/docker_aliyun_01.png]]
 
@@ -23,7 +23,7 @@ brew cask install docker
 
 ### 关于常用镜像
 
-* mongo
+* [[mongo|https://hub.docker.com/r/_/mongo/?spm=5176.8351553.0.0.69d319910NoO0D]]
   - 创建一个服务器
     ```bash
     docker run --name mongo_server --publish 27017:27017 -d mongo
