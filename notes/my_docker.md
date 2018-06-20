@@ -2,6 +2,7 @@
 ### 修改历史 ###
 1. 2018-06-14 初始记录
 2. 2018-06-15 pull mongo，调整配置
+3. 2018-06-20 pull gitlab
 
 ### 关于安装
 
@@ -35,6 +36,19 @@ brew cask install docker
   -- 快速通过CLI链接服务器
     ```bash
     docker run -it --link mongo_server:mongo --rm mongo mongo --host mongo test
+    ```
+* gitlab
+  - `docker pull registry.cn-hangzhou.aliyuncs.com/lab99/gitlab-ce-zh`
+  - 运行
+    ```
+    docker run --detach \  
+    --publish 80:80 --publish 443:443 \  
+    --restart always \  
+    --name gitlab \  
+    --volume /Users/**/Documents/docker/data/gitlab/config:/etc/gitlab \  
+    --volume /Users/**/Documents/docker/data/gitlab/logs:/var/log/gitlab \  
+    --volume /Users/**/Documents/docker/data/gitlab/data:/var/opt/gitlab \  
+    registry.cn-hangzhou.aliyuncs.com/lab99/gitlab-ce-zh
     ```
 
 ### 开发
