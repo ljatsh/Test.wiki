@@ -22,6 +22,8 @@
   vscode lua
   ```
 * luaide
+* Node stream interface, 数值类型的应用
+* Cursor Chainable 操作啥含义？
 
 * FTP
 * 用node来解析uri，容许中文吗？
