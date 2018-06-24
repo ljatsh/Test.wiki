@@ -80,3 +80,7 @@
 * [Lua Wiki](http://lua-users.org/wiki/)
 * [Programming in Lua](http://www.lua.org/pil/contents.html)
 * [Lua快速上手](http://www.runoob.com/lua/lua-tutorial.html)]
+
+### Native
+* https://www.cnblogs.com/dabaopku/p/5698186.html
+* GCC 如何获取系统头文件目录，如果解决头文件和系统头文件版本不一致的问题
