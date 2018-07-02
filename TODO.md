@@ -91,3 +91,4 @@
 * http://tengine.taobao.org/
 * http://tengine.taobao.org/book/module_development.html
 * http://apidocjs.com/#getting-started
+* http://lua-users.org/wiki/LuaToHtml
