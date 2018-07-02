@@ -80,8 +80,14 @@
 * [Lua Wiki](http://lua-users.org/wiki/)
 * [Programming in Lua](http://www.lua.org/pil/contents.html)
 * [Lua快速上手](http://www.runoob.com/lua/lua-tutorial.html)]
+* [DocumentingLuaCode](http://lua-users.org/wiki/DocumentingLuaCode)
 
 ### Native
 * https://www.cnblogs.com/dabaopku/p/5698186.html
 * GCC 如何获取系统头文件目录，如果解决头文件和系统头文件版本不一致的问题
 * GTest安装，常用测试接口，命令行用法
+
+
+* http://tengine.taobao.org/
+* http://tengine.taobao.org/book/module_development.html
+* http://apidocjs.com/#getting-started
