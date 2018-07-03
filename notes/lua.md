@@ -5,6 +5,7 @@ Lua笔记
 修改历史：
 
 1. 2018-06-23：初始版本
+2. 2018-07-04：添加ldoc
 
 关于lua的学习规划
 ---------------
@@ -23,3 +24,44 @@ Lua笔记
     make install
     ```
   * 如果要删除，通过`make uninstall`
+* [[luarocks|https://github.com/luarocks/luarocks/wiki]]类似于pip，是lua的模块管理系统
+  * 如果通过brew安装lua，一般是配套安装好luarocks的，我的机器上由于是手动安装lua，因此选择手动安装
+  * 下载v2.4.4, 安装参考[[luarocks on unix|https://github.com/luarocks/luarocks/wiki/Installation-instructions-for-Unix]]，选择默认安装
+  * ```bash
+    ./configure
+    make install
+    ```
+
+开发
+---
+
+### 代码风格
+
+* [[coding style|http://lua-users.org/wiki/LuaStyleGuide]]
+
+关于一些常用包
+-----------
+
+* [[LDoc|https://github.com/stevedonovan/LDoc/wiki]]
+  * 安装
+    由于有依赖，因此省心地选择luarocks安装
+    ```bash
+    sudo luarocks install ldoc 1.4.6-2
+    ```
+
+FAQ
+---
+
+* lua手动安装为不带lua动态库的版本，luarocks为何还能安装成功？如何编写lua C扩展？
+
+TODO
+----
+
+* ldoc的深入总结
+
+Reference
+---------
+
+* > [[Lua|http://www.lua.org]]
+* > [[Lua Wiki|http://lua-users.org/wiki/]]
+* > [[Lua5.3 Reference|http://www.lua.org/manual/5.3/]]
