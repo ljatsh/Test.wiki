@@ -92,3 +92,5 @@
 * http://tengine.taobao.org/book/module_development.html
 * http://apidocjs.com/#getting-started
 * http://lua-users.org/wiki/LuaToHtml
+* https://www.npmjs.com/package/pygments
+* gen_gtest_pred_impl.py 5
