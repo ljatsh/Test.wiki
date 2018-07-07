@@ -6,6 +6,7 @@ Lua笔记
 
 1. 2018-06-23：初始版本
 2. 2018-07-04：添加ldoc
+3. 2018-07-07：添加luarocks走代理的方法
 
 关于lua的学习规划
 ---------------
@@ -48,11 +49,20 @@ Lua笔记
     ```bash
     sudo luarocks install ldoc 1.4.6-2
     ```
+  * 实际在工作机器上通过代理安装ldoc，一直抱怨找不到依赖markdown或者penlight，后面通过先安装markdown和penlight得到解决
 
 FAQ
 ---
 
 * lua手动安装为不带lua动态库的版本，luarocks为何还能安装成功？如何编写lua C扩展？
+* 国内通过luarocks安装rocks，访问[[luarocks|https://luarocks.org/]]受阻  
+  在mac上终端terminal配置代理，参考[这里](https://github.com/luarocks/luarocks/wiki/LuaRocks-through-a-proxy)，注意https_proxy配置的协议并不是https
+
+  ```bash
+  export http_proxy=“http://ip[:port]”
+  export https_proxy="http://ip[:port]"
+  ```
+
 
 TODO
 ----
