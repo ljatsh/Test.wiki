@@ -6,6 +6,7 @@ GitLab
 
 1. 2018-06-20 初始记录
 2. 2018-06-25 升级
+3. 2018-07-18 解决远程push缓冲区溢出错误
 
 安装
 ---
@@ -55,6 +56,21 @@ GitLab Docker
    ```
 2. 9.5.10 -> 10.8.4 数据自动迁移成功
 3. 10.8.4 -> 11.0.0 数据自动迁移成功
+
+FAQ
+---
+
+### Q：push远程仓库错误
+
+  * Git: fatal: The remote end hung up unexpectedly
+  * gitlab error: RPC failed; HTTP 413 curl 22 The requested URL returned error: 413 Request Entity Too Large
+
+### A：调整客户端和服务器对http缓冲区的设置
+  * [http.postBuffer](https://git-scm.com/docs/git-config)
+  * [client_max_body_size](http://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size)
+
+  注意，client_max_body_size如果涉及到reverse_proxy，也需要调整，参考[这里](https://stackoverflow.com/questions/7489813/github-push-error-rpc-failed-result-22-http-code-413)
+
 
 TODO
 ----

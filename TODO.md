@@ -92,3 +92,7 @@
 * https://www.npmjs.com/package/pygments
 * gen_gtest_pred_impl.py 5
 * http://pygments.org/
+
+
+### OpenResty
+* http://www.361way.com/change-cpan-default-mirror/5094.html

@@ -65,6 +65,7 @@ TODO
 ----
 
 * 实际将客户端部署在阿里云机器，外网机器代理访问某些网站，地址被修改
+* 利用privoxy保护自己隐私https://zh.wikipedia.org/wiki/Privoxy
 
 Reference
 ---------
