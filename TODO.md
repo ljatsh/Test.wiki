@@ -96,3 +96,8 @@
 
 ### OpenResty
 * http://www.361way.com/change-cpan-default-mirror/5094.html
+* https://www.nginx.com/blog/introduction-to-microservices/
+* https://www.nginx.com/blog/nginx-1-13-10-grpc/
+
+### other
+* http://browserify.org/
