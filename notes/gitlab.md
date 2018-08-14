@@ -7,6 +7,7 @@ GitLab
 1. 2018-06-20 初始记录
 2. 2018-06-25 升级
 3. 2018-07-18 解决远程push缓冲区溢出错误
+4. 2018-08-14 git添加文件自动替换换行符
 
 安装
 ---
@@ -71,6 +72,23 @@ FAQ
 
   注意，client_max_body_size如果涉及到reverse_proxy，也需要调整，参考[这里](https://stackoverflow.com/questions/7489813/github-push-error-rpc-failed-result-22-http-code-413)
 
+  * 2018-08-14第一次推送仓库，有碰到这个错误，client_max_body_size设置成0和1000M都不起作用。``` docker logs --tail 1000 nginx_1.14.0 ```查看反向代理日志，有如下错误：  
+    ```bash
+    2018/08/14 10:05:18 [error] 51#51: *69366 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 172.17.0.1, server: localhost, request: "POST /longjun/herox.git/git-receive-pack HTTP/1.1", upstream: "http://172.17.0.2:80/longjun/herox.git/git-receive-pack", host: "192.168.0.130"
+    2018/08/14 10:05:18 [error] 51#51: *69366 client intended to send too large body: 668907198 bytes, client: 172.17.0.1, server: localhost, request: "POST /longjun/herox.git/git-receive-pack HTTP/1.1", upstream: "http://172.17.0.2:80/longjun/herox.git/git-receive-pack", host: "192.168.0.130" 172.17.0.1 - longjun [14/Aug/2018:10:05:18 +0000] "POST /longjun/herox.git/git-receive-pack HTTP/1.1" 413 199 "-" "git/2.15.2 (Apple Git-101.1)" "-"
+    ```
+    尝试修改代理超时限制，获得成功，参考[这里](https://confluence.atlassian.com/bitbucketserverkb/git-push-fails-fatal-the-remote-end-hung-up-unexpectedly-779171796.html)
+    ```bash
+    proxy_read_timeout 120s;
+    proxy_send_timeout 120s;
+    ```
+
+### Q: Git-warning: CRLF will be replaced by LF in XXX
+### A: 参考[这里](https://git-scm.com/docs/git-config)设置不同环境的换行符设置
+    ```bash
+       git config --local core.safecrlf false
+       git config --local core.autocrlf false
+    ```
 
 TODO
 ----
