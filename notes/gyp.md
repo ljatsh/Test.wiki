@@ -2,6 +2,11 @@
 GYP - generate your projects
 ============================
 
+History
+-------
+
+1. 2018-09-13: initial version
+
 Installation
 ------------
 
