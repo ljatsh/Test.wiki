@@ -8,6 +8,7 @@ GitLab
 2. 2018-06-25 升级
 3. 2018-07-18 解决远程push缓冲区溢出错误
 4. 2018-08-14 git添加文件自动替换换行符
+5. 2018-12-05 git clone碰到库太大的错误
 
 安装
 ---
@@ -89,6 +90,16 @@ FAQ
        git config --local core.safecrlf false
        git config --local core.autocrlf false
     ```
+
+### Q: clone比较大的库时候（是否是库过大，暂不确定），碰到错误fatal: early EOF
+### Q: 参考[这里](https://stackoverflow.com/questions/21277806/fatal-early-eof-fatal-index-pack-failed)
+      ```bash
+      git config --global core.compression 0
+      git clone --depth 1 <your url>
+      git fetch --unshallow
+      git pull --all
+      ```
+      clone成功后， 发现本地库不能看不到所有的分支信息，参考[这里](https://stackoverflow.com/questions/12762922/git-cannot-see-new-remote-branch)更改./git/config的fetch配置信息
 
 TODO
 ----
