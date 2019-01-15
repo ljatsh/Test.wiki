@@ -5,6 +5,16 @@ XCode笔记
 
 1. 2018-10-22：初始版本
 2. 2018-11-10：Unsupported Architechtures
+3. 2019-01-15: Memory Profile
+
+Instruments
+-----------
+
+* Memory Instrument
+  * [Ref1](https://medium.com/@jayantjaiswal/profiling-your-ios-app-in-xcode-9df65e1f7277) and [Ref2](https://medium.com/@kazmiekr/what-every-ios-developer-should-be-doing-with-instruments-d1661eeaf64f)
+
+FAQ
+---
 
 XCode9的cocos2d正常项目，在升级为XCode10后，有两个抱怨，一个是'Invalid Architechtures‘，另外一个是图标有Alpha Channel。解决方案是，调整Deployment Target和去掉icon的alpha通道。
 
