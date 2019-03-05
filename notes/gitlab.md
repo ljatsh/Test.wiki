@@ -99,6 +99,7 @@ FAQ
       git fetch --unshallow
       git pull --all
       ```
+
       clone成功后， 发现本地库不能看不到所有的分支信息，参考[这里](https://stackoverflow.com/questions/12762922/git-cannot-see-new-remote-branch)更改./git/config的fetch配置信息
 
 TODO
