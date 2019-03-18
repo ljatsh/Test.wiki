@@ -24,5 +24,6 @@ TODO
 
 Reference
 ---------
-> [[vscode|https://code.visualstudio.com/docs]]
-> [[vscode-csharp|https://code.visualstudio.com/docs/languages/csharp]]
+
+* > [[vscode|https://code.visualstudio.com/docs]]
+* > [[vscode-csharp|https://code.visualstudio.com/docs/languages/csharp]]
