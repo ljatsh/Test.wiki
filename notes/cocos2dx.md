@@ -5,7 +5,7 @@ cocos2dx笔记
 修改历史：
 
 1. 2018-12-05：初始版本(iphonex适配问题)
-
+2. 2019-03-26: UserDefault问题
 
 iphonex适配
 ----------
@@ -26,6 +26,11 @@ iphonex适配
     self:setPosition(safe_area.x, safe_area.y)
   end
 ```
+
+UserDefault
+-----------
+
+Mac平台和ios平台中，UserDefault的设置不再是以文件形式，而是以[NSUserDefaults](https://developer.apple.com/documentation/foundation/nsuserdefaults)形式存储。其对应的实体文件在~/Library/Preferences/{bundle identifier}.plist, 貌似直接删除这文件并不能生效，通过defaults delete {bundle identifier}可以完全删除，通过defaults read {bundle identifer}可以读取内容。
 
 Reference
 ---------
