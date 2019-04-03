@@ -6,6 +6,7 @@ cocos2dx笔记
 
 1. 2018-12-05：初始版本(iphonex适配问题)
 2. 2019-03-26: UserDefault问题
+3. 2019-04-03: Android刘海
 
 iphonex适配
 ----------
@@ -34,6 +35,8 @@ Mac平台和ios平台中，UserDefault的设置不再是以文件形式，而是
 
 Reference
 ---------
+
+* >[国内手机刘海识别](https://blog.csdn.net/DJY1992/article/details/80688802)
 
 ### Fonts
 * >[ComputerFont](https://en.wikipedia.org/wiki/Computer_font#BITMAP)
