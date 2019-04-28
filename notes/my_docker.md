@@ -14,7 +14,7 @@ brew cask install docker
 
 ### 关于加速
 
-以前直接从[[docker hub|https://hub.docker.com/]] pull镜像，网速之慢对你的耐心是个极大的考验。用自己的账号登录[[阿里云|http://dev.aliyun.com]]，进入创建镜像页面，可以看到自己的专有加速器地址。在这里，也能搜索开发者自定义镜像和官方的镜像。
+以前直接从[[docker hub|https://hub.docker.com/]] pull镜像，网速之慢对你的耐心是个极大的考验。用自己的账号登录[[阿里云|http://dev.aliyun.com]]，进入创建镜像页面，可以看到自己的专有[[加速器地址|https://cr.console.aliyun.com/cn-qingdao/instances/mirrors]]。在这里，也能搜索开发者自定义镜像和官方的镜像。
 
 - [[img/docker_aliyun_01.png]]
 

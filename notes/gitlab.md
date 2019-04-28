@@ -9,6 +9,7 @@ GitLab
 3. 2018-07-18 解决远程push缓冲区溢出错误
 4. 2018-08-14 git添加文件自动替换换行符
 5. 2018-12-05 git clone碰到库太大的错误
+6. 2019-04-28 docker因日志过大罢工
 
 安装
 ---
@@ -92,7 +93,7 @@ FAQ
     ```
 
 ### Q: clone比较大的库时候（是否是库过大，暂不确定），碰到错误fatal: early EOF
-### Q: 参考[这里](https://stackoverflow.com/questions/21277806/fatal-early-eof-fatal-index-pack-failed)
+### A: 参考[这里](https://stackoverflow.com/questions/21277806/fatal-early-eof-fatal-index-pack-failed)
       ```bash
       git config --global core.compression 0
       git clone --depth 1 <your url>
@@ -101,6 +102,10 @@ FAQ
       ```
 
       clone成功后， 发现本地库不能看不到所有的分支信息，参考[这里](https://stackoverflow.com/questions/12762922/git-cannot-see-new-remote-branch)更改./git/config的fetch配置信息
+
+### Q: Mac上镜像和容器存放在一个虚拟机的磁盘上，默认大小是64G，容易长时间运行后产生大量的日志，磁盘容易被占满。占满后的处理方式
+### A: 在Docker正常运行时，调整虚拟磁盘大小，尽量让容器产生大量的日志；
+       在Docker罢工后，参照[Mac修复](https://www.colabug.com/1081876.html)和[Linux修复](http://windowbios.com/article/51.html)并未取得成功。 无奈重置Docker，幸好数据是在主机磁盘上，而且容器容易再恢复。
 
 TODO
 ----
