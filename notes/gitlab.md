@@ -10,6 +10,7 @@ GitLab
 4. 2018-08-14 git添加文件自动替换换行符
 5. 2018-12-05 git clone碰到库太大的错误
 6. 2019-04-28 docker因日志过大罢工
+7. 2019-05-09 docker碰到too many open files
 
 安装
 ---
@@ -105,6 +106,9 @@ FAQ
 
 ### Q: Mac上镜像和容器存放在一个虚拟机的磁盘上，默认大小是64G，容易长时间运行后产生大量的日志，磁盘容易被占满。占满后的处理方式
 ### A: 在Docker正常运行时，调整虚拟磁盘大小，尽量让容器产生大量的日志；在Docker罢工后，参照[Mac修复](https://www.colabug.com/1081876.html)和[Linux修复](http://windowbios.com/article/51.html)并未取得成功。 无奈重置Docker，幸好数据是在主机磁盘上，而且容器容易再恢复。
+
+### Q: 网页访问正常，但是git库访问提示protocol error。通过docker logs过滤错误信息，提示too many open files
+### A: docker运行支持调整[unlimit参数](https://github.com/elastic/elasticsearch/issues/18022)
 
 TODO
 ----
