@@ -7,6 +7,7 @@ cocos2dx笔记
 1. 2018-12-05：初始版本(iphonex适配问题)
 2. 2019-03-26: UserDefault问题
 3. 2019-04-03: Android刘海
+4. 2019-05-09: Android编译
 
 iphonex适配
 ----------
@@ -33,10 +34,79 @@ UserDefault
 
 Mac平台和ios平台中，UserDefault的设置不再是以文件形式，而是以[NSUserDefaults](https://developer.apple.com/documentation/foundation/nsuserdefaults)形式存储。其对应的实体文件在~/Library/Preferences/{bundle identifier}.plist, 貌似直接删除这文件并不能生效，通过defaults delete {bundle identifier}可以完全删除，通过defaults read {bundle identifer}可以读取内容。
 
+CMake
+-----
+
+Android平台编译，3.17.0版本开始推荐CMake。但是NDK默认安装的CMake版本3.10和cocos2dx指定的Gradle版本并不匹配，主要的解决过程:
+
+* NDK安装指定的CMake3.6版本, 可以正常编译
+  ```bash
+  ${ANDROID_HOME}/bin/sdkmanger --list
+  ${ANDROID_HOME}/bin/sdkmanger --uninstall cmake;3.10.2.4988404
+  ${ANDROID_HOME}/bin/sdkmanager --install cmake;3.6.4111459
+  ```
+
+* Release版本发现COCOS2D_DEBUG仍然被定义, 为了使用[generator expressions](https://cmake.org/cmake/help/v3.10/manual/cmake-generator-expressions.7.html#logical-expressions)，需要升级CMake到3.10
+  ```bash
+  target_compile_definitions(${target} PUBLIC "COCOS2D_DEBUG$<$<CONFIG:Debug>:=1>")
+  target_compile_definitions(${target} PUBLIC "COCOS2D_DEBUG$<IF:$<CONFIG:Debug>,=1,=0>")
+  ```
+
+* 升级到CMake3.10带来的问题
+  cocos2dx支持CMake3.6编译，但是在处理COCOS2DX_DEBUG宏定义时候，需要升级到CMake3.10。主要问题有
+  1. ```bash Error:Error occurred while communicating with CMake server```  
+    可以选择变更gradle的版本
+    ```json
+    buildscript {
+        repositories {
+            google()
+            jcenter()
+        }
+
+        dependencies {
+            classpath 'com.android.tools.build:gradle:3.2.1'
+
+            // NOTE: Do not place your application dependencies here; they belong
+            // in the individual module build.gradle files
+        }
+    }
+    ```
+    也可以尝试[过滤](https://stackoverflow.com/questions/47393862/errorerror-occurred-while-communicating-with-cmake-server)CMake Server的版本检测日志， 这一点并未尝试
+
+  2. APK中的Asset目录为空
+  Gradle从3.2.0开始，变更了mergeAsstes任务的实现方式  
+  ```bash
+  android.applicationVariants.all { variant ->
+    // delete previous files first
+    delete "${buildDir}/intermediates/merged_assets/${variant.dirName}"
+
+    variant.mergeAssets.doLast {
+        if (variant.name.compareTo('debug') == 0) {
+            copy {
+                from "${buildDir}/../../../../../res"
+                into "${buildDir}/intermediates/merged_assets/${variant.dirName}/merge${variant.dirName}Assets/out/res"
+            }
+
+            copy {
+                from "${buildDir}/../../../../../src"
+                into "${buildDir}/intermediates/merged_assets/${variant.dirName}/merge${variant.dirName}Assets/out/src"
+            }
+        }
+        else {
+            copy {
+                from "${buildDir}/../../../../../android_res"
+                into "${buildDir}/intermediates/merged_assets/${variant.dirName}/merge${variant.dirName}Assets/out"
+            }
+        }
+    }
+  }
+  ```
+
 Reference
 ---------
 
 * >[国内手机刘海识别](https://blog.csdn.net/DJY1992/article/details/80688802)
+* >[Android App Bundle](https://fucknmb.com/2018/05/25/Android-App-Bundle%E6%9E%84%E5%BB%BA%E6%B5%81%E7%A8%8B%E6%B5%85%E6%9E%90/)
 
 ### Fonts
 * >[ComputerFont](https://en.wikipedia.org/wiki/Computer_font#BITMAP)
