@@ -8,7 +8,7 @@ cocos2dx笔记
 2. 2019-03-26: UserDefault问题
 3. 2019-04-03: Android刘海
 4. 2019-05-09: Android编译
-5. 2019-05-10: Android帧率
+5. 2019-05-10: Android帧率调整 音频调整
 
 iphonex适配
 ----------
@@ -106,7 +106,70 @@ Android平台编译，3.17.0版本开始推荐CMake。但是NDK默认安装的CM
 Android帧率
 ----------
 
-[GLSurfaceView](https://developer.android.com/reference/android/opengl/GLSurfaceView.html)默认采用RENDERMODE_CONTINUOUSLY模式渲染，帧率不可调整。Cocos2dx调整的方式为线程阻塞等待，感觉很怪异。可以更改为渲染模式RENDERMODE_WHEN_DIRTY，按需调用requestRender
+[GLSurfaceView](https://developer.android.com/reference/android/opengl/GLSurfaceView.html)默认采用RENDERMODE_CONTINUOUSLY模式渲染，帧率不可调整。Cocos2dx3.17.1调整的方式为线程阻塞等待，感觉很怪异。可以更改为渲染模式RENDERMODE_WHEN_DIRTY，按需调用requestRender
+
+```java
+    @Override
+    public void doFrame(long frameTimeNanos) {
+        Choreographer.getInstance().postFrameCallback(this);
+
+        long interval = Cocos2dxRenderer.getAnimationInterval();
+        if (mIdleDuration == 0) {
+            mLastFrameTime = frameTimeNanos - interval;
+        }
+        mIdleDuration += frameTimeNanos - mLastFrameTime;
+        mLastFrameTime = frameTimeNanos;
+
+        if (interval <= mDefaultDrawInterval) {
+            if (mPaused)
+                return;
+            requestRender();
+        }
+        else {
+            if (mIdleDuration >= interval) {
+                mIdleDuration -= interval;
+                if (mPaused)
+                    return;
+
+                requestRender();
+            }
+        }
+    }
+```
+
+Android音频
+----------
+
+Cocos2dx3.17.1提供了音频播放的[Java实现](https://developer.android.com/reference/android/media/SoundPool)和[C++实现](https://developer.android.com/ndk/guides/audio/opensl/opensl-for-android)。两者的音实现都很粗糙，竟然出现了阻塞IO，不预先加载可能会出现卡帧。临时的优化方案是仅仅采用C++实现，小文件没有预加载的情况下先使用UrlAudioPlayer异步播放，再同步预加载PCM缓存，下次播放可以避免IO
+
+```cpp
+    // Prepare Small File Asynchronously for future usage
+    if (isSmallFile(info))
+    {
+        // Put an empty lambda to preloadEffect since we only want the future object to get PcmData
+        auto pcmData = std::make_shared<PcmData>();
+        auto isSucceed = std::make_shared<bool>(false);
+        auto isReturnFromCache = std::make_shared<bool>(false);
+        auto isPreloadFinished = std::make_shared<bool>(false);
+
+        std::thread::id threadId = std::this_thread::get_id();
+
+        void* infoPtr = &info;
+        std::string url = info.url;
+        preloadEffect(info, [infoPtr, url, threadId, pcmData, isSucceed, isReturnFromCache, isPreloadFinished](bool succeed, PcmData data){
+            // If the callback is in the same thread as caller's, it means that we found it
+            // in the cache
+            *isReturnFromCache = std::this_thread::get_id() == threadId;
+            *pcmData = data;
+            *isSucceed = succeed;
+            *isPreloadFinished = true;
+            ALOGV("FileInfo (%p), Set isSucceed flag: %d, path: %s", infoPtr, succeed, url.c_str());
+        }, true);
+    }
+
+    player = createUrlAudioPlayer(info);
+    ALOGV_IF(player == nullptr, "%s, %d: player is nullptr, path: %s", __FUNCTION__, __LINE__, audioFilePath.c_str());
+```
 
 Reference
 ---------
