@@ -8,6 +8,7 @@ cocos2dx笔记
 2. 2019-03-26: UserDefault问题
 3. 2019-04-03: Android刘海
 4. 2019-05-09: Android编译
+5. 2019-05-10: Android帧率
 
 iphonex适配
 ----------
@@ -101,6 +102,11 @@ Android平台编译，3.17.0版本开始推荐CMake。但是NDK默认安装的CM
     }
   }
   ```
+
+Android帧率
+----------
+
+[GLSurfaceView](https://developer.android.com/reference/android/opengl/GLSurfaceView.html)默认采用RENDERMODE_CONTINUOUSLY模式渲染，帧率不可调整。Cocos2dx调整的方式为线程阻塞等待，感觉很怪异。可以更改为渲染模式RENDERMODE_WHEN_DIRTY，按需调用requestRender
 
 Reference
 ---------
