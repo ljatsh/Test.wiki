@@ -74,3 +74,9 @@ Reference
 * > [[enlarge storage size on emulator|https://stackoverflow.com/questions/4709137/solution-to-install-failed-insufficient-storage-error-on-android]]
 * > [[simple perf manual|https://developer.android.com/ndk/guides/simpleperf]]
 * > [[simple perf reference|https://android.googlesource.com/platform/system/extras/+/master/simpleperf/doc/README.md#select-events-to-record]]
+
+TODO
+----
+
+提供脚本运行并自动汇报结果
+https://blog.csdn.net/tq08g2z/article/details/77311712
