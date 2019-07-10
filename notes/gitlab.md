@@ -11,6 +11,7 @@ GitLab
 5. 2018-12-05 git clone碰到库太大的错误
 6. 2019-04-28 docker因日志过大罢工
 7. 2019-05-09 docker碰到too many open files
+8. 2019-07-10 从mac迁移到ubuntu
 
 安装
 ---
@@ -60,6 +61,19 @@ GitLab Docker
    ```
 2. 9.5.10 -> 10.8.4 数据自动迁移成功
 3. 10.8.4 -> 11.0.0 数据自动迁移成功
+
+从Mac到Ubuntu的迁移
+-----------------
+
+升级Ubuntu 17到Ubuntu 18.04.2 LTS
+
+  * 更换国内[更新源](https://blog.csdn.net/m0_37601622/article/details/82968780), 这里面需要特别注意，地址里有不同版本的开发代号
+  * 控制台上[升级](https://www.linuxbabe.com/ubuntu/upgrade-ubuntu-16-10-17-04-to-ubuntu-18-04)
+
+初始迁移逻辑是，直接拷贝数据到Linux平台，但是container一直抱怨各种权限受限制错误。后面只能尝试备份和恢复
+
+  * 备份，官方的看[这里](https://docs.gitlab.com/ee/raketasks/backup_restore.html)，实际为了图省事，直接参考了[这份资料](https://copdips.com/2018/09/backup-and-restore-gitlab-in-docker.html)，备份过程很顺利
+  * 恢复，Linux上初始遭遇读取备份权限不够的问题，缘故是容器起来后，才拷贝备份，文件Owner不是git，手动更改后恢复正常。但是运行```gitlab-rake gitlab:check SANITIZE=true```提示tmp目录有权限问题，根据提示更改权限即可
 
 FAQ
 ---
@@ -113,7 +127,6 @@ FAQ
 TODO
 ----
 
-* 数据备份
 * docker的开发和运行
 
 Reference
