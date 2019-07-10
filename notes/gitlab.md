@@ -69,6 +69,7 @@ GitLab Docker
 
   * 更换国内[更新源](https://blog.csdn.net/m0_37601622/article/details/82968780), 这里面需要特别注意，地址里有不同版本的开发代号
   * 控制台上[升级](https://www.linuxbabe.com/ubuntu/upgrade-ubuntu-16-10-17-04-to-ubuntu-18-04)
+  * Ubuntu上安装[Docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/), 添加加速器地址
 
 初始迁移逻辑是，直接拷贝数据到Linux平台，但是container一直抱怨各种权限受限制错误。后面只能尝试备份和恢复
 
