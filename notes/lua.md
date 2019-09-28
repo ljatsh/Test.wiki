@@ -7,6 +7,7 @@ Lua笔记
 1. 2018-06-23：初始版本
 2. 2018-07-04：添加ldoc
 3. 2018-07-07：添加luarocks走代理的方法
+4. 2019-09-28 查找lua死循环
 
 关于lua的学习规划
 ---------------
@@ -62,7 +63,22 @@ FAQ
   export http_proxy=“http://ip[:port]”
   export https_proxy="http://ip[:port]"
   ```
+* aqua项目碰到lua死循环，没有思路的情况下，通过debug.hook写文件找到问题
+  ```lua
+  self._lua_file = io.open(cc.FileUtils:getInstance():getWritablePath() .. 'aqua/lua.tex', 'w')
+  self._infos = {}
 
+  debug.sethook (coroutine.running(), function(event, line)
+    self._infos[#self._infos + 1] = debug.getinfo(2).short_src .. ":" .. line
+
+    if #self._infos >= 50 then
+      self._lua_file:write(table.concat(self._infos, '\n'))
+      self._lua_file:write('\n')
+      self._infos = {}
+    end
+  end, "l")
+  ```
+  值得注意的是，不能在co里面异步写文件，因为co也会被挂起
 
 TODO
 ----
