@@ -9,6 +9,7 @@ cocos2dx笔记
 3. 2019-04-03: Android刘海
 4. 2019-05-09: Android编译
 5. 2019-05-10: Android帧率调整 音频调整
+6. 2021-01-06: HTTPS请求
 
 iphonex适配
 ----------
@@ -171,6 +172,25 @@ Cocos2dx3.17.1提供了音频播放的[Java实现](https://developer.android.com
     ALOGV_IF(player == nullptr, "%s, %d: player is nullptr, path: %s", __FUNCTION__, __LINE__, audioFilePath.c_str());
 ```
 
+HTTPS
+-----
+
+TLS协议的握手过程参考[这里](https://www.tutorialsteacher.com/https), 具体握手、非对称加密， 数据传输又开始转为对称加密，暂未去了解。
+
+创建CA认证的证书:
+
+1. [创建CSR](https://www.thesslstore.com/knowledgebase/ssl-generate/csr-generation-guide-for-nginx-openssl/)
+
+   ```openssl req -new -newkey rsa:2048 -nodes -keyout ngx.key -out ngx.csr```
+
+2. [申请Certificate](https://manage.sslforfree.com/dashboard)
+   实际申请卡在了域名验证上。缺少域名、外部主机情况下，尝试通过tp-link路由器暴露内部主机，但是tp-link的路由器80端口貌似并不对外开放
+
+创建自签证书:
+  直接参考[这里](https://www.jianshu.com/p/67e7e860d000)
+
+cocos2d-x考虑后台下载，移动平台分别封装了对应的web下载器，但是对于断点续传、重定向的支持不太完善，最终统一使用了CURL版本的下载器。
+
 Reference
 ---------
 
@@ -188,6 +208,7 @@ Reference
 * >[HTML5 Canvas](http://www.w3school.com.cn/tags/html_ref_canvas.asp)
 * >[?](http://2youyou2.com/2017/01/20/choochoo/)
 * >[GraphicsComponent](http://www.cocos2d-x.org/docs/creator/manual/en/render/graphics/)
+* >[CSR Decoder](https://www.thesslstore.com/ssltools/csr-decoder.php#results)
 
 ### Game Resources
 * >[GameDev](https://www.gamedev.net/)
