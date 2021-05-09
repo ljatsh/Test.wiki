@@ -12,6 +12,7 @@ GitLab
 6. 2019-04-28 docker因日志过大罢工
 7. 2019-05-09 docker碰到too many open files
 8. 2019-07-10 从mac迁移到ubuntu
+9. 2021-04-15 配置email
 
 安装
 ---
@@ -75,6 +76,11 @@ GitLab Docker
 
   * 备份，官方的看[这里](https://docs.gitlab.com/ee/raketasks/backup_restore.html)，实际为了图省事，直接参考了[这份资料](https://copdips.com/2018/09/backup-and-restore-gitlab-in-docker.html)，备份过程很顺利
   * 恢复，Linux上初始遭遇读取备份权限不够的问题，缘故是容器起来后，才拷贝备份，文件Owner不是git，手动更改后恢复正常。但是运行```gitlab-rake gitlab:check SANITIZE=true```提示tmp目录有权限问题，根据提示更改权限即可
+
+email的配置
+----------
+
+参考[官方](https://docs.gitlab.com/omnibus/settings/smtp.html), 实际采用腾讯的企业邮箱， 需要配置安全密码， 而不是邮箱的登录密码
 
 FAQ
 ---
